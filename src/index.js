@@ -21,9 +21,11 @@ export function toXML(this_data, settings = {}, format = 'xml') {
   };
   settings = Object.assign({}, defaultSettings, settings);
   const xml = json2xml(this_data, settings);
+  // eslint-disable-next-line no-undef
   const parser = new DOMParser();
   const xmlDoc = parser.parseFromString(xml, "text/"+format);
   xmlDoc.xpathQuery=(query)=>{
+    // eslint-disable-next-line no-undef
     return xmlDoc.evaluate(query, xmlDoc, null, XPathResult.ANY_TYPE, null);
   };
   return xmlDoc;
